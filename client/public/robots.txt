@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://comatra-fish-marine.com/sitemap.xml
+
+# Disallow admin and sensitive areas (if any in future)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /.env
+Disallow: /config/
+
+# Allow important pages
+Allow: /
+Allow: /about
+Allow: /products
+Allow: /agencies
+Allow: /partners
+Allow: /blog
+Allow: /contact
+
+# Block search engines from indexing development/staging files
+Disallow: *.json
+Disallow: *.log

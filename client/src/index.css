@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(200, 20%, 98%);
+  --foreground: hsl(200, 50%, 15%);
+  --card: hsl(200, 30%, 95%);
+  --card-foreground: hsl(200, 50%, 15%);
+  --popover: hsl(200, 30%, 95%);
+  --popover-foreground: hsl(200, 50%, 15%);
+  --primary: hsl(207, 100%, 21%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(201, 75%, 35%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(190, 60%, 75%);
+  --muted-foreground: hsl(200, 50%, 25%);
+  --accent: hsl(195, 97%, 40%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 62%, 50%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(200, 20%, 85%);
+  --input: hsl(200, 20%, 90%);
+  --ring: hsl(195, 97%, 40%);
+  --chart-1: hsl(195, 97%, 40%);
+  --chart-2: hsl(159, 78%, 100%, 36%);
+  --chart-3: hsl(42, 92%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(200, 30%, 95%);
+  --sidebar-foreground: hsl(200, 50%, 15%);
+  --sidebar-primary: hsl(195, 97%, 40%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(190, 60%, 75%);
+  --sidebar-accent-foreground: hsl(195, 97%, 40%);
+  --sidebar-border: hsl(200, 20%, 85%);
+  --sidebar-ring: hsl(195, 97%, 40%);
+  --font-sans: 'Roboto', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --font-heading: 'Montserrat', sans-serif;
+  --radius: 8px;
+  --comatra-primary: hsl(207, 100%, 21%);
+  --comatra-secondary: hsl(201, 75%, 35%);
+  --comatra-accent: hsl(190, 96%, 46%);
+  --comatra-highlight: hsl(190, 90%, 60%);
+  --comatra-muted: hsl(190, 60%, 75%);
+  --comatra-surface: hsl(190, 50%, 85%);
+  --shadow-2xs: 0px 2px 0px 0px hsl(190, 96%, 46%, 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(190, 96%, 46%, 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(190, 96%, 46%, 0.00), 0px 1px 2px -1px hsl(190, 96%, 46%, 0.00);
+  --shadow: 0px 2px 0px 0px hsl(190, 96%, 46%, 0.00), 0px 1px 2px -1px hsl(190, 96%, 46%, 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(190, 96%, 46%, 0.00), 0px 2px 4px -1px hsl(190, 96%, 46%, 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(190, 96%, 46%, 0.00), 0px 4px 6px -1px hsl(190, 96%, 46%, 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(190, 96%, 46%, 0.00), 0px 8px 10px -1px hsl(190, 96%, 46%, 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(190, 96%, 46%, 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(200, 6%, 91%);
+  --card: hsl(228, 10%, 10%);
+  --card-foreground: hsl(0, 0%, 85%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(200, 6%, 91%);
+  --primary: hsl(204, 87%, 52%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(195, 15%, 95%);
+  --secondary-foreground: hsl(210, 25%, 8%);
+  --muted: hsl(0, 0%, 9%);
+  --muted-foreground: hsl(210, 3%, 46%);
+  --accent: hsl(206, 70%, 8%);
+  --accent-foreground: hsl(204, 87%, 52%);
+  --destructive: hsl(356, 90%, 54%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(210, 5%, 15%);
+  --input: hsl(208, 28%, 18%);
+  --ring: hsl(190, 96%, 46%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(135deg, var(--comatra-primary) 0%, var(--comatra-secondary) 50%, var(--comatra-accent) 100%);
+  }
+
+  .mobile-menu-hidden {
+    transform: translateX(-100%);
+  }
+
+  .mobile-menu-visible {
+    transform: translateX(0);
+  }
+
+  .counter-animate {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+}
